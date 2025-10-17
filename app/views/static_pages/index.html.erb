@@ -1,0 +1,16 @@
+<h1>Photos provided by Pixabay</h1>
+
+<%= form_with url: root_path, method: :get do |f| %>
+    <%= f.label :collection_id, "Collection ID"%> <br>
+    <%= f.text_field :collection_id %> <br>
+    <%= f.submit "Grab it" %>
+<% end %>
+
+<% if @photos.present? %>
+<% photo_number = 0 %>
+    <% @photos.each do |photo| %>
+    <% photo_number += 1 %>
+     <%= image_tag(photo.src['medium'], alt: "Chess Photo #{photo_number} ") %>%
+    <% end %>
+<% end %>
+
